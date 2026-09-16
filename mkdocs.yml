@@ -1,0 +1,27 @@
+site_name: Practical Control Systems in Python
+docs_dir: docs
+theme:
+  name: material
+  icon:
+    logo: material/axis-arrow
+markdown_extensions:
+  - md_in_html
+  - pymdownx.snippets:
+      base_path:
+        - .
+        - ..
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+nav:
+  - Home: index.md
+  - Module 0 — Development Environment: module-0-environment.md
+  - Module 1 — Feedback Thinking and Simulation Fundamentals: module-1/index.md
+  - Syllabus: syllabus.md
