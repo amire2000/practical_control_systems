@@ -1,0 +1,1318 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A hands-on course in physical modeling, feedback control, and quadcopter simulation.">
+      
+      
+      
+      
+        <link rel="prev" href="../module-0-environment/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Module 1 — Mass–spring–damper and feedback - Practical Control Systems in Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/course.css">
+    
+      <link rel="stylesheet" href="../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../stylesheets/mermaid.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#module-1-massspringdamper-and-feedback" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Practical Control Systems in Python" class="md-header__button md-logo" aria-label="Practical Control Systems in Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 2 4 4h-3v7.85l6.53 3.76L21 15.03l1.5 5.47-5.5 1.46 1.53-2.61L12 15.58l-6.53 3.77L7 21.96 1.5 20.5 3 15.03l1.47 2.58L11 13.85V6H8z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Practical Control Systems in Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Module 1 — Mass–spring–damper and feedback
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Practical Control Systems in Python" class="md-nav__button md-logo" aria-label="Practical Control Systems in Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 2 4 4h-3v7.85l6.53 3.76L21 15.03l1.5 5.47-5.5 1.46 1.53-2.61L12 15.58l-6.53 3.77L7 21.96 1.5 20.5 3 15.03l1.47 2.58L11 13.85V6H8z"/></svg>
+
+    </a>
+    Practical Control Systems in Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pid-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PID control in a nutshell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../syllabus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllabus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-0-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0 — Development Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 — Mass–spring–damper and feedback
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 — Mass–spring–damper and feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#by-the-end-you-will-be-able-to" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By the end, you will be able to
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forces-on-the-mass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forces on the mass
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Forces on the mass">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#work-the-force-balance-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work the force balance step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-the-physics-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build the physics step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Build the physics step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-with-open-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start with open loop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Start with open loop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-proportional-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add proportional feedback
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add proportional feedback">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-derivative-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add derivative damping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add derivative damping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-and-plot-the-python-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run and plot the Python simulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run and plot the Python simulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interactive-playground" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive playground
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interactive playground">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#readiness-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness check
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#by-the-end-you-will-be-able-to" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By the end, you will be able to
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forces-on-the-mass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forces on the mass
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Forces on the mass">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#work-the-force-balance-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work the force balance step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-the-physics-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build the physics step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Build the physics step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-with-open-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start with open loop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Start with open loop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-proportional-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add proportional feedback
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add proportional feedback">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-derivative-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add derivative damping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add derivative damping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-and-plot-the-python-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run and plot the Python simulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run and plot the Python simulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interactive-playground" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive playground
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interactive playground">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-guide_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#readiness-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness check
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="module-1-massspringdamper-and-feedback">Module 1 — Mass–spring–damper and feedback</h1>
+<p><strong>Estimated effort</strong> · 3–4 hours</p>
+<p><strong>Prerequisite</strong> · <a href="../module-0-environment/">Module 0 — Development Environment</a>.</p>
+<h2 id="by-the-end-you-will-be-able-to">By the end, you will be able to</h2>
+<ul>
+<li>Predict the directions of the <strong><a href="#forces-on-the-mass">spring and damping forces</a></strong>.</li>
+<li>Advance a moving mass with a <strong><a href="#build-the-physics-step">fixed timestep</a></strong>.</li>
+<li>Compare <strong><a href="#start-with-open-loop">open-loop control</a></strong>,
+  <strong><a href="#add-proportional-feedback">proportional feedback</a></strong>, and
+  <strong><a href="#add-derivative-damping">derivative damping</a></strong> using position and force plots.</li>
+</ul>
+<hr />
+<h2 id="forces-on-the-mass">Forces on the mass</h2>
+<h3 id="step-by-step-guide">Step-by-step guide</h3>
+<ol>
+<li>Start at the mass and identify its positive direction.</li>
+<li>Mark the spring displacement and the velocity direction.</li>
+<li>Draw the spring, damper, actuator, and disturbance forces with signs.</li>
+<li>Add the signed forces before calculating acceleration.</li>
+</ol>
+<p>Imagine a block that slides on a horizontal guide. A spring pulls it toward
+its unloaded position. A damper resists motion, and an actuator can push or
+pull the block. Take right as positive and mark the unloaded spring position
+as <code>x = 0</code>. The guide supports the weight, so we only model horizontal forces.</p>
+<p>For a block to the right of equilibrium and moving right
+(<span class="arithmatex">\(x&gt;0\)</span>, <span class="arithmatex">\(v&gt;0\)</span>), the spring and damper both act to the left.
+Here is the direction of each force for that snapshot, assuming a
+rightward actuator command and external push.</p>
+<div role="region" aria-label="Mass–spring–damper diagram" tabindex="0" style="overflow-x: auto;">
+  <a href="images/mass-spring-damper.svg">
+    <img src="images/mass-spring-damper.svg" width="672" height="580" style="display: block; max-width: none;"
+         alt="A wall anchors the spring and damper in parallel. The mass is right of the unloaded position and moving right. The spring and damper forces point left, while the actuator command and external push point right.">
+  </a>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Unit</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position <code>x</code></td>
+<td>m</td>
+<td>Distance from the unloaded position, with sign</td>
+</tr>
+<tr>
+<td>Velocity <code>v</code></td>
+<td>m/s</td>
+<td>How fast position changes, with sign</td>
+</tr>
+<tr>
+<td>Mass <code>m</code></td>
+<td>kg</td>
+<td>More mass gives less acceleration for the same net force</td>
+</tr>
+<tr>
+<td>Stiffness <code>k</code></td>
+<td>N/m</td>
+<td>A larger value gives more spring force at the same displacement</td>
+</tr>
+<tr>
+<td>Damping <code>c</code></td>
+<td>N·s/m</td>
+<td>A larger value gives more opposing force at the same speed</td>
+</tr>
+<tr>
+<td>Actuator command <code>u</code> and disturbance <code>d</code></td>
+<td>N</td>
+<td>The command comes from the controller. The disturbance comes from outside the loop.</td>
+</tr>
+</tbody>
+</table>
+<p>Add the signed forces and divide by mass to get acceleration.</p>
+<div class="arithmatex">\[
+F_{\text{net}}=u+d-kx-cv,\qquad a=\frac{F_{\text{net}}}{m}
+\]</div>
+<h3 id="work-the-force-balance-step-by-step">Work the force balance step by step</h3>
+<h3 id="scenario">Scenario</h3>
+<p>The block is attached to a spring and damper and is sliding on a horizontal
+guide. It is currently 0.5 m to the right of the spring's unloaded position,
+and it is moving farther right at 1 m/s. An actuator pushes it to the right
+with 4 N. No outside force is acting, so the disturbance is zero. We want to
+find the block's instantaneous acceleration from the forces at this exact
+moment.</p>
+<p>Use the sign convention from the diagram. Right is positive, so forces that
+point left are negative.</p>
+<ol>
+<li>Write down the current values:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>m = 1 kg,  k = 4 N/m,  c = 1 N·s/m
+x = +0.5 m,  v = +1 m/s,  u = +4 N,  d = 0 N
+</code></pre></div>
+<ol>
+<li>Calculate the spring force. The spring force is (-kx), so a positive
+   displacement produces a force to the left:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>F_spring = -k*x = -(4 N/m)*(0.5 m) = -2 N
+</code></pre></div>
+<ol>
+<li>Calculate the damping force. The damper force is (-cv), so rightward
+   velocity produces a force to the left:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>F_damper = -c*v = -(1 N·s/m)*(1 m/s) = -1 N
+</code></pre></div>
+<ol>
+<li>Add every horizontal force, including the actuator command and disturbance:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>F_net = u + d + F_spring + F_damper
+      = 4 N + 0 N - 2 N - 1 N
+      = +1 N
+</code></pre></div>
+<p>The plus sign means the net force points right.</p>
+<ol>
+<li>Divide net force by mass using Newton's second law:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>a = F_net / m = (+1 N)/(1 kg) = +1 m/s²
+</code></pre></div>
+<p>The mass therefore accelerates to the right at 1 m/s². The
+   acceleration points right even though the spring and damper each point
+   left because the +4 N actuator command is larger than their combined
+   −3 N resistance.</p>
+<div class="quiz" data-answer="right" data-explanation="The damper opposes velocity. When the mass moves left, the damper force points right.">
+  <fieldset>
+    <legend>A mass is right of equilibrium but moving left. Which way does the damper push?</legend>
+    <label><input type="radio" name="m1-damper" value="left"> Left, toward equilibrium</label>
+    <label><input type="radio" name="m1-damper" value="right"> Right, against its motion</label>
+    <label><input type="radio" name="m1-damper" value="zero"> It applies no force until the mass crosses equilibrium</label>
+  </fieldset>
+  <button type="button" class="quiz-check">Check answer</button>
+  <p class="quiz-result" aria-live="polite"></p>
+</div>
+
+<hr />
+<h2 id="build-the-physics-step">Build the physics step</h2>
+<h3 id="step-by-step-guide_1">Step-by-step guide</h3>
+<ol>
+<li>Set the initial position and velocity to zero.</li>
+<li>Calculate spring force, damping force, actuator force, and disturbance.</li>
+<li>Divide their sum by mass to get acceleration.</li>
+<li>Update velocity, then update position.</li>
+<li>Record the time, state, and forces before repeating.</li>
+</ol>
+<p>At each timestep, calculate acceleration from the current position, velocity,
+and forces. Update velocity first. Then move the mass using that updated
+velocity. Use <code>0.01 s</code> steps and start at rest at <code>x = 0</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">velocity</span><span class="p">,</span> <span class="n">command</span><span class="p">,</span> <span class="n">disturbance</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="n">stiffness</span><span class="p">,</span> <span class="n">damping</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Advance the mass by one timestep and return its position and velocity."""</span>
+    <span class="n">spring_force</span> <span class="o">=</span> <span class="o">-</span><span class="n">stiffness</span> <span class="o">*</span> <span class="n">position</span>
+    <span class="n">damper_force</span> <span class="o">=</span> <span class="o">-</span><span class="n">damping</span> <span class="o">*</span> <span class="n">velocity</span>
+    <span class="n">acceleration</span> <span class="o">=</span> <span class="p">(</span><span class="n">command</span> <span class="o">+</span> <span class="n">disturbance</span> <span class="o">+</span> <span class="n">spring_force</span> <span class="o">+</span> <span class="n">damper_force</span><span class="p">)</span> <span class="o">/</span> <span class="n">mass</span>
+    <span class="n">velocity</span> <span class="o">+=</span> <span class="n">acceleration</span> <span class="o">*</span> <span class="n">dt</span>
+    <span class="n">position</span> <span class="o">+=</span> <span class="n">velocity</span> <span class="o">*</span> <span class="n">dt</span>
+    <span class="k">return</span> <span class="n">position</span><span class="p">,</span> <span class="n">velocity</span>
+</code></pre></div>
+<p>Keep one simulation loop for all three controller experiments. At each
+sample it asks the controller for a force, records the current state
+and both forces, then advances the plant. Keeping these samples aligned
+makes it possible to connect an input or force change to the motion.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">controller</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="n">DEFAULT_MASS</span><span class="p">,</span> <span class="n">stiffness</span><span class="o">=</span><span class="n">DEFAULT_STIFFNESS</span><span class="p">,</span>
+             <span class="n">damping</span><span class="o">=</span><span class="n">DEFAULT_DAMPING</span><span class="p">,</span> <span class="n">push</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run an eight-second fixed-step experiment from rest."""</span>
+    <span class="n">position</span> <span class="o">=</span> <span class="n">velocity</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">samples</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">DURATION</span> <span class="o">/</span> <span class="n">DT</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">time</span> <span class="o">=</span> <span class="n">index</span> <span class="o">*</span> <span class="n">DT</span>
+        <span class="n">disturbance</span> <span class="o">=</span> <span class="n">push</span> <span class="k">if</span> <span class="n">time</span> <span class="o">&gt;=</span> <span class="n">PUSH_TIME</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="n">command</span> <span class="o">=</span> <span class="n">controller</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">velocity</span><span class="p">)</span>
+        <span class="n">samples</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Sample</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">velocity</span><span class="p">,</span> <span class="n">command</span><span class="p">,</span> <span class="n">disturbance</span><span class="p">))</span>
+        <span class="n">position</span><span class="p">,</span> <span class="n">velocity</span> <span class="o">=</span> <span class="n">step</span><span class="p">(</span>
+            <span class="n">position</span><span class="p">,</span> <span class="n">velocity</span><span class="p">,</span> <span class="n">command</span><span class="p">,</span> <span class="n">disturbance</span><span class="p">,</span>
+            <span class="n">mass</span><span class="o">=</span><span class="n">mass</span><span class="p">,</span> <span class="n">stiffness</span><span class="o">=</span><span class="n">stiffness</span><span class="p">,</span> <span class="n">damping</span><span class="o">=</span><span class="n">damping</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">DT</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">samples</span>
+</code></pre></div>
+<hr />
+<h2 id="start-with-open-loop">Start with open loop</h2>
+<h3 id="step-by-step-guide_2">Step-by-step guide</h3>
+<ol>
+<li>Apply a constant 4 N force without reading the position.</li>
+<li>Run the simulation with the default mass, stiffness, and damping.</li>
+<li>Plot position and force against time.</li>
+<li>Compare the final position with the static balance u = kx.</li>
+</ol>
+<p>Apply <code>4 N</code> from the start of the run. The controller does not use position
+or velocity. At rest, the damper contributes zero force, so the spring
+balances the command at <code>x = 4/4 = 1 m</code> for the default plant. The mass can
+pass that point while it is still moving. If you double the stiffness,
+the same force balances at <code>0.5 m</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">open_loop</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">velocity</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Apply the same constant force regardless of the motion."""</span>
+    <span class="k">return</span> <span class="n">STEP_FORCE</span>
+</code></pre></div>
+<div class="quiz" data-answer="half" data-explanation="At rest the spring force balances the 4 N command, so doubling stiffness to 8 N/m halves the final displacement.">
+  <fieldset>
+    <legend>With 8 N/m stiffness and a constant 4 N command, where does the damped mass settle?</legend>
+    <label><input type="radio" name="m1-open-loop" value="half"> At 0.5 m</label>
+    <label><input type="radio" name="m1-open-loop" value="same"> At 1.0 m</label>
+    <label><input type="radio" name="m1-open-loop" value="double"> At 2.0 m</label>
+  </fieldset>
+  <button type="button" class="quiz-check">Check answer</button>
+  <p class="quiz-result" aria-live="polite"></p>
+</div>
+
+<hr />
+<h2 id="add-proportional-feedback">Add proportional feedback</h2>
+<h3 id="step-by-step-guide_3">Step-by-step guide</h3>
+<ol>
+<li>Set the target position to 1 m.</li>
+<li>Calculate error as target minus measured position.</li>
+<li>Multiply error by KP to produce the actuator command.</li>
+<li>Run the model and compare the final position with the target.</li>
+<li>Change the mass or stiffness and repeat the same test.</li>
+</ol>
+<p>Set the position reference to <code>1 m</code>. Calculate the error as target minus
+position, then multiply it by <code>KP = 12 N/m</code>. At the start the error is
+<code>+1 m</code>, so the command is <code>+12 N</code>. Above the target the command reverses
+direction.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">proportional</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">velocity</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Apply force in proportion to the position error."""</span>
+    <span class="k">return</span> <span class="n">KP</span> <span class="o">*</span> <span class="p">(</span><span class="n">TARGET</span> <span class="o">-</span> <span class="n">position</span><span class="p">)</span>
+</code></pre></div>
+<p>At exactly <code>1 m</code> the proportional command would be zero while the spring
+would still pull left with <code>4 N</code>. With the default values, the mass settles
+at <code>0.75 m</code>. There the remaining <code>0.25 m</code> error produces <code>3 N</code> of command
+and the spring pulls back with <code>3 N</code>.</p>
+<div class="quiz" data-answer="negative" data-explanation="The error is 1.0 m − 1.1 m, so a positive proportional gain gives a negative command.">
+  <fieldset>
+    <legend>The target is 1.0 m and the mass is at 1.1 m. What sign does P command?</legend>
+    <label><input type="radio" name="m1-p-sign" value="positive"> Positive</label>
+    <label><input type="radio" name="m1-p-sign" value="zero"> Zero</label>
+    <label><input type="radio" name="m1-p-sign" value="negative"> Negative</label>
+  </fieldset>
+  <button type="button" class="quiz-check">Check answer</button>
+  <p class="quiz-result" aria-live="polite"></p>
+</div>
+
+<hr />
+<h2 id="add-derivative-damping">Add derivative damping</h2>
+<h3 id="step-by-step-guide_4">Step-by-step guide</h3>
+<ol>
+<li>Keep the proportional gain and physical plant unchanged.</li>
+<li>Measure the current velocity at each controller update.</li>
+<li>Subtract KD times velocity from the proportional command.</li>
+<li>Compare the P and PD peak positions.</li>
+<li>Compare their force traces while the mass is moving.</li>
+</ol>
+<p>Keep the same proportional gain. Subtract <code>KD * velocity</code> with
+<code>KD = 6 N·s/m</code>. The controller now pushes back against motion as well as
+correcting position error. With a fixed reference, this is equivalent to
+using the derivative of error. The simulator supplies velocity directly.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">proportional_derivative</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">velocity</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Apply proportional feedback and a force opposing velocity."""</span>
+    <span class="k">return</span> <span class="n">proportional</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">velocity</span><span class="p">)</span> <span class="o">-</span> <span class="n">KD</span> <span class="o">*</span> <span class="n">velocity</span>
+</code></pre></div>
+<p>When the mass is moving right at <code>1 m/s</code>, the derivative term adds
+<code>−6 N</code>. At rest the term is zero, so P and PD have the same equilibrium.
+Compare the runs to see how much PD decreases the peak and how it changes
+the force before the mass settles.</p>
+<div class="quiz" data-answer="same" data-explanation="The velocity falls to zero at equilibrium, so the derivative term contributes no force there.">
+  <fieldset>
+    <legend>With the same proportional gain, where does PD settle compared with P?</legend>
+    <label><input type="radio" name="m1-pd" value="target"> At the target even when P settles short</label>
+    <label><input type="radio" name="m1-pd" value="same"> At the same equilibrium as P</label>
+    <label><input type="radio" name="m1-pd" value="origin"> At the unloaded spring position</label>
+  </fieldset>
+  <button type="button" class="quiz-check">Check answer</button>
+  <p class="quiz-result" aria-live="polite"></p>
+</div>
+
+<hr />
+<h2 id="run-and-plot-the-python-simulation">Run and plot the Python simulation</h2>
+<h3 id="step-by-step-guide_5">Step-by-step guide</h3>
+<ol>
+<li>Run the self-check to verify force directions and expected equilibria.</li>
+<li>Generate the default comparison figure.</li>
+<li>Read the position plot for peak and final position.</li>
+<li>Read the force plot for command reversals and damping action.</li>
+<li>Repeat with the push option and compare disturbance recovery.</li>
+</ol>
+<p>The full program is in <code>examples/module-1/mass-spring-damper/simulate.py</code>.
+Run these commands from the documentation repository root. The first command
+uses the local Python environment, and the second uses Matplotlib to save a
+plot.</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>examples/module-1/mass-spring-damper/simulate.py<span class="w"> </span>--check
+uv<span class="w"> </span>run<span class="w"> </span>--with<span class="w"> </span>matplotlib<span class="w"> </span>python<span class="w"> </span>examples/module-1/mass-spring-damper/simulate.py<span class="w"> </span>--output<span class="w"> </span>response.png
+</code></pre></div>
+<p><img alt="Position and commanded force over eight seconds. Open loop oscillates around 1 m. P overshoots and rings around 0.75 m. PD approaches 0.75 m with a smaller peak." src="images/step-response.png" /></p>
+<p>The dashed line is the position target. The lower plot shows the constant
+open-loop force and the changing forces from P and PD. Repeat the plot with
+<code>--push --output disturbance.png</code> to add a sustained <code>+2 N</code> force at <code>4 s</code>.</p>
+<hr />
+<h2 id="interactive-playground">Interactive playground</h2>
+<h3 id="step-by-step-guide_6">Step-by-step guide</h3>
+<ol>
+<li>Begin with the PD preset and move the time cursor across the response.</li>
+<li>Select P and compare its command with the PD command.</li>
+<li>Change one physical parameter and predict the new response first.</li>
+<li>Turn on the external push at 4 s and watch each command react.</li>
+<li>Record one observation about the position trace and one about the force trace.</li>
+</ol>
+<p>The upper chart compares all three position traces. Select a controller
+to inspect its command and move the time slider to line up the command
+with the mass motion. Start from the defaults and change one setting
+between runs.</p>
+<iframe data-fit-frame src="playground.html" title="Mass–spring–damper playground" style="display:block; width:100%; height:45rem; border:0;"></iframe>
+
+<table>
+<thead>
+<tr>
+<th>Change from the default run</th>
+<th>Predict before you compare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Double the mass to <code>2 kg</code></td>
+<td>What happens to the initial acceleration at the same force?</td>
+</tr>
+<tr>
+<td>Double the spring stiffness to <code>8 N/m</code></td>
+<td>Where will open loop settle? How does the P equilibrium move?</td>
+</tr>
+<tr>
+<td>Raise physical damping from <code>1</code> to <code>4 N·s/m</code></td>
+<td>Does the open-loop peak shrink? Where does it settle?</td>
+</tr>
+<tr>
+<td>Compare <code>KD = 0</code> and <code>KD = 6 N·s/m</code></td>
+<td>What happens to the peak position and the command after the initial push?</td>
+</tr>
+<tr>
+<td>Turn on the <code>+2 N</code> force at <code>4 s</code></td>
+<td>Which command stays fixed? Which controllers change their command as position moves?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="readiness-check">Readiness check</h2>
+<p>Record peak position, position at <code>8 s</code>, and peak absolute command for
+open loop, P, and PD in the default Python run. Compare the peak positions
+of P and PD at the same gains and explain why their equilibrium positions
+match. Predict the initial force when the mass is left of its target, then
+verify it from the force trace. Finally, change one physical parameter
+and explain the observed result from the force equation.</p>
+<p>Next, preview <a href="../syllabus/#module-2-input-signals-and-what-they-reveal">Module 2 — Input signals and what they reveal</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/fit-frame.js"></script>
+      
+        <script src="../javascripts/quiz.js"></script>
+      
+        <script src="../javascripts/mermaid.mjs" type="module"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

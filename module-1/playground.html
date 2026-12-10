@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mass–spring–damper playground</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: light-dark(#172033, #e2e8f0);
+      --panel: light-dark(#f1f5f9, #172033);
+      --paper: light-dark(#fff, #0f172a);
+      --line: light-dark(#cbd5e1, #475569);
+      --open: light-dark(#475569, #a1a1aa);
+      --p: light-dark(#1d4ed8, #60a5fa);
+      --pd: light-dark(#b91c1c, #f87171);
+      --push: light-dark(#0f766e, #5eead4);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.45 system-ui, sans-serif; color: var(--ink); }
+    .bench {
+      display: grid;
+      grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: .5rem;
+      background: var(--panel);
+    }
+    @media (max-width: 620px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+    label { display: block; }
+    .setting { margin-bottom: .65rem; }
+    .setting label { display: flex; justify-content: space-between; gap: .5rem; }
+    input[type=range] { display: block; width: 100%; min-height: 1.6rem; margin: 0; }
+    button, select { font: inherit; color: inherit; min-height: 2.4rem; }
+    button { margin-top: .75rem; cursor: pointer; }
+    input, select { accent-color: var(--p); }
+    .scope { background: var(--paper); padding: .6rem; border-radius: .4rem; }
+    .scope h2 { margin: 0; font-size: 1rem; }
+    .scope svg { display: block; width: 100%; height: 10.5rem; }
+    .scope text { fill: var(--ink); font: 12px system-ui, sans-serif; }
+    .legend { display: flex; flex-wrap: wrap; gap: .25rem .85rem; margin: .2rem 0; font-size: .8rem; }
+    .legend span::before { content: "━"; margin-right: .3rem; color: var(--trace); }
+    .legend .target::before { content: "┄"; }
+    .legend .disturbance::before { content: "···"; }
+    .readout { margin: .4rem 0; font-size: .85rem; }
+    .guide { height: 2.2rem; width: 100%; }
+    .transport { display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: center; }
+    .transport button { margin: 0; }
+    .transport input { width: auto; flex: 1 1 7rem; min-width: 0; }
+  </style>
+  <script src="playground.js" defer></script>
+</head>
+<body>
+<main class="bench" aria-label="Mass–spring–damper playground">
+  <form id="controls">
+    <div class="setting"><label for="mass">Mass <output for="mass">1 kg</output></label>
+      <input id="mass" type="range" min="0.5" max="3" step="0.1" value="1"></div>
+    <div class="setting"><label for="stiffness">Spring stiffness <output for="stiffness">4 N/m</output></label>
+      <input id="stiffness" type="range" min="1" max="12" step="0.5" value="4"></div>
+    <div class="setting"><label for="damping">Damping <output for="damping">1 N·s/m</output></label>
+      <input id="damping" type="range" min="0" max="8" step="0.25" value="1"></div>
+    <div class="setting"><label for="kp">Proportional gain <output for="kp">12 N/m</output></label>
+      <input id="kp" type="range" min="0" max="30" step="0.5" value="12"></div>
+    <div class="setting"><label for="kd">Derivative gain <output for="kd">6 N·s/m</output></label>
+      <input id="kd" type="range" min="0" max="14" step="0.5" value="6"></div>
+    <label for="selected">Force and motion view</label>
+    <select id="selected">
+      <option value="open">Open loop</option>
+      <option value="p">P</option>
+      <option value="pd" selected>PD</option>
+    </select>
+    <label><input id="push" type="checkbox"> Apply +2 N at 4 s</label>
+    <button id="reset-controls" type="button">Reset defaults</button>
+  </form>
+
+  <section class="scope" aria-label="Simulation results">
+    <h2>Position (m)</h2>
+    <p class="legend">
+      <span style="--trace:var(--open)">Open loop</span>
+      <span style="--trace:var(--p)">P</span>
+      <span style="--trace:var(--pd)">PD</span>
+      <span class="target" style="--trace:var(--ink)">Target</span>
+    </p>
+    <svg id="position" role="img" aria-label="Position over time for the three controllers"></svg>
+
+    <h2>Force (N)</h2>
+    <p class="legend">
+      <span id="command-key" style="--trace:var(--pd)">PD command</span>
+      <span class="disturbance" style="--trace:var(--push)">External force</span>
+    </p>
+    <svg id="force" role="img" aria-label="Selected controller force and external force over time"></svg>
+
+    <div class="transport">
+      <button id="play" type="button">Play</button>
+      <label for="time">Time</label>
+      <input id="time" type="range" min="0" max="8" step="0.01" value="0">
+    </div>
+    <svg class="guide" id="guide" role="img" aria-label="Mass position and target on the guide">
+      <line id="rail" y1="28" y2="28" stroke="var(--line)" stroke-width="2"></line>
+      <line id="spring" y1="19" y2="19" stroke="var(--open)" stroke-width="2" stroke-dasharray="3 2"></line>
+      <line id="target-mark" y1="5" y2="32" stroke="var(--ink)" stroke-dasharray="3 2"></line>
+      <rect id="block" y="11" width="18" height="16" rx="3"></rect>
+    </svg>
+    <p class="readout" id="sample"></p>
+    <p class="readout" id="summary"></p>
+  </section>
+</main>
+</body>
+</html>
