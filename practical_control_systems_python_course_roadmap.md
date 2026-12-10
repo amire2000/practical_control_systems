@@ -1,12 +1,13 @@
 # Practical Control Systems in Python
 
+<!-- --8<-- [start:syllabus] -->
 ## From Physical Modeling and PID to Cascaded Quadcopter Control and ADRC
 
 **Language:** Python 3.12+  
 **Simulation progression:** NumPy/SciPy and C4Dynamics → Gazebo  
 **Primary control path:** P → PI → PID → practical PID → cascaded PID → ADRC  
 **Final capstone:** cascaded quadcopter flight controller with state filtering and disturbance rejection  
-**Estimated duration:** 190–240 hours
+**Estimated duration:** 263–321 hours across Modules 0–20
 
 ---
 
@@ -137,6 +138,7 @@ This interface makes it possible to reuse the same controller logic across a sim
 
 # Course Roadmap
 
+<!-- --8<-- [start:phase-table] -->
 | Phase | Modules | Capability | Main project |
 |---|---:|---|---|
 | Setup | 0 | Create a reproducible Python environment and use it from VS Code | Verified development environment |
@@ -145,6 +147,7 @@ This interface makes it possible to reuse the same controller logic across a sim
 | C. Estimation and cascades | 9–12 | Filter sensors and design nested control loops | Balancing robot and 1D flight |
 | D. Quadcopter flight control | 13–17 | Build rate, attitude, altitude, and position control | C4Dynamics quadcopter |
 | E. ADRC and validation | 18–20 | Estimate disturbances, compare controllers, and transfer to Gazebo | Gazebo flight capstone |
+<!-- --8<-- [end:phase-table] -->
 
 ---
 
@@ -152,7 +155,7 @@ This interface makes it possible to reuse the same controller logic across a sim
 
 **Estimated effort:** 1–2 hours
 
-Set up VS Code, `uv`, the course's scientific Python packages, and the project-local virtual environment before starting simulation work. The complete, verified setup guide is in [Module 0 — Development Environment](module-0-environment.md).
+Set up VS Code, `uv`, the course's scientific Python packages, and the project-local virtual environment before starting simulation work.
 
 ### Learning outcomes
 
@@ -211,6 +214,8 @@ Move a simulated cart to a target position using progressively better control lo
 - Bang-bang and proportional-control runs with position and command plots.
 - A gain-sweep table containing response metrics for every run.
 - A regression test that fails if the feedback sign is reversed.
+- Optional AI challenge: use an agent to prepare and verify a minimal C++/CMake
+  project for the next implementation.
 
 ### Acceptance criteria
 
@@ -852,7 +857,7 @@ Each module contains:
 - Guided laboratory
 - Real-problem challenge
 - Parameter sweep or robustness experiment
-- Ten-to-fifteen-question quiz
+- Three to five option-based checkpoints with feedback
 - Failure-analysis report
 - Automated acceptance tests
 
@@ -962,3 +967,4 @@ They are deferred so that PID, cascaded control, estimation, actuator realities,
 ## Final Learning Outcome
 
 After completing the course, the learner will be able to start with a real physical system, derive an appropriate model, build and validate a simulation, implement a practical digital controller, filter noisy measurements, design cascaded loops, quantify robustness and constraints, and transfer the controller from a transparent Python model to a higher-fidelity Gazebo simulation.
+<!-- --8<-- [end:syllabus] -->

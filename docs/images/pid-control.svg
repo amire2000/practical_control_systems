@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500"
+     role="img" aria-labelledby="pid-control-title pid-control-desc">
+  <title id="pid-control-title">PID controller block diagram</title>
+  <desc id="pid-control-desc">Setpoint and negative output feedback form an error. The error enters proportional, integral, and derivative paths. Their commands are added and sent to the process, which produces the output.</desc>
+  <defs>
+    <marker id="pid-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#17365d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" fill="#fff"/>
+  <g fill="none" stroke="#17365d" stroke-width="2" marker-end="url(#pid-arrow)">
+    <path d="M44 245H130"/><path d="M230 245H270"/>
+    <path d="M520 245H550"/><path d="M610 245H650"/><path d="M800 245H912"/>
+    <path d="M850 245V452H160V275"/>
+    <path d="M230 245V90H270"/><path d="M230 245V370H270"/>
+    <path d="M520 90H580V215"/><path d="M520 370H580V275"/>
+  </g>
+  <path d="M190 245H230" fill="none" stroke="#17365d" stroke-width="2"/>
+  <g fill="#17365d">
+    <circle cx="230" cy="245" r="4"/>
+    <circle cx="850" cy="245" r="4"/>
+  </g>
+  <rect x="270" y="45" width="250" height="90" rx="4" fill="#fef9c3" stroke="#17365d" stroke-width="2"/>
+  <rect x="270" y="185" width="250" height="90" rx="4" fill="#dcfce7" stroke="#17365d" stroke-width="2"/>
+  <rect x="270" y="325" width="250" height="90" rx="4" fill="#fef3c7" stroke="#17365d" stroke-width="2"/>
+  <circle cx="160" cy="245" r="30" fill="#dff7fa" stroke="#17365d" stroke-width="2"/>
+  <circle cx="580" cy="245" r="30" fill="#dff7fa" stroke="#17365d" stroke-width="2"/>
+  <rect x="650" y="205" width="150" height="80" rx="4" fill="#bbf7d0" stroke="#17365d" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#17365d">
+    <text x="44" y="226" font-size="18">Setpoint</text>
+    <text x="160" y="245" font-size="27" text-anchor="middle" dominant-baseline="central">Σ</text>
+    <text x="110" y="267" font-size="18">+</text><text x="135" y="298" font-size="18">−</text>
+    <text x="210" y="226" font-size="16" text-anchor="middle">e(t)</text>
+    <text x="580" y="245" font-size="27" text-anchor="middle" dominant-baseline="central">Σ</text>
+    <text x="300" y="83" font-size="25" font-weight="700">P</text><text x="365" y="83" font-size="20" font-style="italic">Kₚe(t)</text>
+    <text x="300" y="237" font-size="25" font-weight="700">I</text><text x="365" y="237" font-size="20" font-style="italic">Kᵢ∫e(t)dt</text>
+    <text x="300" y="363" font-size="25" font-weight="700">D</text><text x="365" y="363" font-size="20" font-style="italic">Kᵈ de(t)/dt</text>
+    <text x="725" y="253" text-anchor="middle" font-size="24" font-weight="700">Process</text>
+    <text x="815" y="226" font-size="18">Output y(t)</text>
+    <text x="505" y="478" font-size="16" text-anchor="middle">Negative feedback</text>
+  </g>
+</svg>

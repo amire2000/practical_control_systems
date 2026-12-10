@@ -1,12 +1,11 @@
 # Practical Control Systems in Python
 
-A hands-on control-systems course that starts with physical models and builds
-toward a cascaded quadcopter flight controller. You will model plants,
-simulate feedback loops, implement practical PID, add filtering and cascades,
-and compare PID with ADRC under disturbances and model uncertainty.
+A hands-on course in practical PID control using Python simulations. The
+course starts with a mass–spring–damper and ends with cascaded quadcopter
+altitude control.
 
-The complete course structure, modules, labs, projects, and capstone criteria
-are in the [syllabus](practical_control_systems_python_course_roadmap.md).
+The [syllabus](docs/syllabus.md) lists the course sequence, labs, and readiness
+checks.
 
 ## View the course site locally
 
@@ -21,5 +20,5 @@ Open the address printed by MkDocs. Use `Ctrl+C` to stop the local server.
 To build a static site instead:
 
 ```bash
-uv run mkdocs build
+uv run mkdocs build --strict
 ```

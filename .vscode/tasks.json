@@ -4,14 +4,29 @@
     {
       "label": "MkDocs: build",
       "type": "shell",
-      "command": "uv run mkdocs build",
+      "command": "uv run mkdocs build --strict",
       "group": "build"
     },
     {
       "label": "MkDocs: serve",
-      "type": "shell",
-      "command": "uv run mkdocs serve",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "mkdocs",
+        "serve",
+        "--dev-addr",
+        "127.0.0.1:${input:mkdocsPort}"
+      ],
       "isBackground": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "mkdocsPort",
+      "type": "promptString",
+      "description": "MkDocs server port",
+      "default": "8090"
     }
   ]
 }
